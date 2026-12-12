@@ -3496,9 +3496,9 @@ document.addEventListener('pointerdown',firstPointerDown,true);
   });
   document.addEventListener('pointerdown', function () { if (isFullscreen()) sync(); }, true);
 })();</script>
-<style id="gd-mobile-pause">
+<style id="gd-pause-control">
 #gdPauseBtn{position:fixed;right:calc(10px + var(--gd-r,0px));top:calc(10px + var(--gd-t,0px));z-index:35;box-sizing:border-box;width:42px;height:42px;border-radius:50%;border:1px solid #555;background:rgba(10,10,10,.55);color:#eee;font:13px/1 monospace;display:none;padding:0;touch-action:manipulation;}
-#gdPauseBtn.on{display:block;cursor:pointer;}
+#gdPauseBtn.on,body.playing #gdPauseBtn.desktop-pause{display:block!important;cursor:pointer;} 
 </style>
 <script>(function () {
   'use strict';
@@ -3507,6 +3507,8 @@ document.addEventListener('pointerdown',firstPointerDown,true);
   b.type = 'button';
   b.textContent = '\u23F8';
   b.setAttribute('aria-label', 'Pause');
+  // Desktop must not depend on audio-based level detection.
+  if (!document.getElementById('gdKeyBtn')) b.classList.add('desktop-pause');
   document.body.appendChild(b);
   ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup'].forEach(function(name){
     b.addEventListener(name,function(e){e.stopPropagation();});
