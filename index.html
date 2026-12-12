@@ -3498,7 +3498,7 @@ document.addEventListener('pointerdown',firstPointerDown,true);
 })();</script>
 <style id="gd-mobile-pause">
 #gdPauseBtn{position:fixed;right:calc(10px + var(--gd-r,0px));top:calc(10px + var(--gd-t,0px));z-index:35;box-sizing:border-box;width:42px;height:42px;border-radius:50%;border:1px solid #555;background:rgba(10,10,10,.55);color:#eee;font:13px/1 monospace;display:none;padding:0;touch-action:manipulation;}
-#gdPauseBtn.on{display:block;}
+#gdPauseBtn.on{display:block;cursor:pointer;}
 </style>
 <script>(function () {
   'use strict';
@@ -3524,9 +3524,10 @@ document.addEventListener('pointerdown',firstPointerDown,true);
   if (typeof window.__gdWatchInLevel === 'function') {
     window.__gdWatchInLevel(b, true);
   } else {
+    function syncPause() { b.classList.toggle('on', window.gdInLevel === true); }
+    window.addEventListener('gd-inlevel', syncPause);
     syncPause();
     setInterval(syncPause, 800);
-    function syncPause() { b.classList.toggle('on', window.gdInLevel === true); }
   }
 })();</script>
 <script>(function () {
